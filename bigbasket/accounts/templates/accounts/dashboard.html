@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="display-5 fw-bold">Welcome to the Dashboard, {{ user.username }}!</h1>
+    <p class="lead">You have successfully logged in. ✅</p>
+
+    {% if is_seller %}
+        <div class="alert alert-success mt-4" role="alert">
+            You are logged in as a <strong>Seller</strong>. 🛍️
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-4" role="alert">
+            You are logged in as a <strong>Customer</strong>. 👤
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

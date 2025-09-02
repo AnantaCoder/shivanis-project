@@ -1,0 +1,58 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+*.log
+*.pot
+*.pyc
+*.sqlite3
+db.sqlite3
+
+# Virtual environment
+env/
+venv/
+ENV/
+.env
+*.env
+/.env
+*env/
+
+# Django specific
+media/
+staticfiles/
+local_settings.py
+
+# ---- React / Node ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build output
+build/
+dist/
+*.tgz
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Coverage / Testing ----
+.coverage
+coverage/
+.pytest_cache/
+pytestdebug.log
+
+# ---- Migrations (optional if you don’t want to commit them) ----
+# Uncomment if you want to ignore migrations
+# */migrations/*.py
+# */migrations/*.pyc

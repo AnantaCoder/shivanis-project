@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<div class="container d-flex align-items-center justify-content-center min-vh-100 bg-light">
+    <!-- Box -->
+    <div class="card shadow-lg rounded-3" style="max-width: 420px; width: 100%;">
+        <div class="card-body p-4">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="h3 fw-bold text-primary">Sign In</h1>
+                <p class="text-muted small mt-2">Welcome back! Please log in to continue.</p>
+            </div>
+
+            <!-- Error Alert -->
+            {% if error %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Error:</strong> {{ error }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+            <!-- Form -->
+            <form action="{% url 'login' %}" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold">Username</label>
+                    <input type="text" class="form-control" id="username" name="username"
+                           autocomplete="username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control" id="password" name="password"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Signup Link -->
+            <div class="text-center mt-4">
+                <p class="small text-muted">Don’t have an account?</p>
+                <a href="{% url 'signup_choice' %}" class="btn btn-outline-primary w-100">
+                    Sign up now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
